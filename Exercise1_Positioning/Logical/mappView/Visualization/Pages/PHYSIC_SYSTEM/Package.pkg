@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package SubType="PagePackage" PackageType="PagePackage" xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File" Description="Page description">PHYSIC_SYSTEM.page</Object>
+    <Object Type="File">PHYSIC_SYSTEM.content</Object>
+  </Objects>
+</Package>

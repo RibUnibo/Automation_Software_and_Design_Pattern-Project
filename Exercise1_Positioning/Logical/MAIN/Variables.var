@@ -1,0 +1,14 @@
+(*-- FSM --*)
+VAR
+	State : MACHINE_STATE := WAIT_START; (* Main machine FSM current state *)
+	BlinkSys : BlinkSystem; (* Blink generator instance (.Led used for blinking LEDs) *)
+END_VAR
+(*-- AUTO INIT --*)
+VAR
+	AutoInitCount : INT := 0; (* Cycle counter to delay the auto re-homing after a stop *)
+	RetainVelocityOnReset : BOOL := FALSE; (* If TRUE keep the selected speeds after an error/stop reset *)
+END_VAR
+(*-- DEFERRED PAUSE (BtnStart during the cut) --*)
+VAR
+	StartPausePending : BOOL := FALSE; (* Pause request stored while cutting, applied at end of cut *)
+END_VAR

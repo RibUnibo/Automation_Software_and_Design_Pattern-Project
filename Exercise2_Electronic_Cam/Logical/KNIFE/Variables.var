@@ -1,0 +1,4 @@
+VAR
+	State : State_type;
+	OFFSET : INT := 100;
+END_VAR

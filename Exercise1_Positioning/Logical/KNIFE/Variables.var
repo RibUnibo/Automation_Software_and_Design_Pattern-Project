@@ -1,0 +1,24 @@
+(*-- FSM --*)
+VAR
+	State : KNIFE_STATE := KN_IDLE; (* Knife FSM current state *)
+	KnifePrevState : KNIFE_STATE := KN_FWD; (* State to resume after a pause (feed-hold) *)
+END_VAR
+(*-- COMMAND --*)
+VAR
+	AxisEnable : BOOL; (* Enable (power) request for the knife axis *)
+	AxisCmd : MotionCmd := CMD_STOP; (* Motion command sent to the knife axis FB *)
+END_VAR
+(*-- MOTION SETPOINTS --*)
+VAR
+	TargetVelocity : REAL; (* Target velocity for the knife move [deg/s] *)
+END_VAR
+(*-- POSITION CALCULATION --*)
+VAR
+	KnifeDistanceM : REAL := 10; (* Knife stroke distance toward the cut position *)
+	KnifePosDeg : REAL; (* Knife stroke distance converted to motor degrees *)
+	PulleyDiameterKnife : REAL := 20; (* Knife pulley diameter (deg<->linear conversion) *)
+	GearRatioKnife : REAL := 1.0; (* Knife gearbox ratio (motor turns per pulley turn) *)
+	TargetPosi : REAL; (* Target position for the knife move [deg] *)
+	EmergencyDec : REAL := 40000.0; (* Deceleration used on emergency stop [deg/s^2] *)
+	KnifeDecEff : REAL; (* Effective deceleration actually passed to the axis FB *)
+END_VAR

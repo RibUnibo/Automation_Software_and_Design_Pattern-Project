@@ -1,0 +1,3 @@
+VAR
+	State : State_type := CONV_WAIT_START;
+END_VAR

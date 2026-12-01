@@ -1,0 +1,34 @@
+(*-- FSM --*)
+VAR
+	State : CONVEYOR_STATE := CV_IDLE; (* Conveyor FSM current state *)
+	MotionCommand : MotionCmd := CMD_STOP; (* Motion command sent to the conveyor axis FB *)
+END_VAR
+(*-- COMMAND --*)
+VAR
+	AxisEnable : BOOL; (* Enable (power) request for the conveyor axis *)
+END_VAR
+(*-- MOTION SETPOINTS --*)
+VAR
+	TargetPosition : REAL; (* Absolute target position for MC_MoveAbsolute [deg] *)
+	TargetVelocity : REAL; (* Target velocity for the conveyor move [deg/s] *)
+	DecelInitVel : REAL; (* Initial velocity captured at the start of the cut deceleration *)
+	CutTargetPosDeg : REAL; (* Absolute cut position captured when the trigger arrives [deg] *)
+	DecelSafetyFactor : REAL := 1.2; (* Anti-overshoot factor applied to the computed deceleration *)
+	PausePrevState : CONVEYOR_STATE := CV_RUNNING; (* State to resume after a pause (feed-hold) *)
+	EmergencyDec : REAL := 40000.0; (* Deceleration used on emergency stop [deg/s^2] *)
+	ConveyorDecEff : REAL; (* Effective deceleration actually passed to the axis FB *)
+	ConveyorHomePos : REAL := 0.0; (* Conveyor home position captured at power-on homing [deg] *)
+END_VAR
+(*-- POSITION CALCULATION --*)
+VAR
+	CutDistanceM : REAL := 8; (* Cut distance the product advances before stopping under the blade *)
+	TargetPosDeg : REAL; (* Cut distance converted to motor degrees *)
+	PauseStopDistanceM : REAL := 1.0; (* Short distance to stop within when pausing with BtnStart *)
+	PauseStopPosDeg : REAL; (* Pause-stop distance converted to degrees *)
+	PulleyDiameter : REAL := 20; (* Conveyor pulley diameter (deg<->linear conversion) *)
+	GearRatio : REAL := 1.0; (* Conveyor gearbox ratio (motor turns per pulley turn) *)
+	DeltaPosM : REAL := 0.0; (* Position increment since last cycle (odometer) *)
+	TotalDistanceM : REAL := 0.0; (* Accumulated travelled distance (odometer) *)
+	PrevPosM : REAL := 0.0; (* Previous actual position (for the odometer delta) *)
+	DecRemainingDeg : REAL := 0.0; (* Remaining distance to the cut point when resuming from pause *)
+END_VAR

@@ -1,0 +1,132 @@
+(*-- AXIS --*)
+VAR
+	gAxis01 : ACP10AXIS_typ; (* ACOPOS axis 1 structure (conveyor drive) *)
+	gAxis02 : ACP10AXIS_typ; (* ACOPOS axis 2 structure (knife drive) *)
+	ConveyorAxis : MyGenericAxis; (* Conveyor generic-axis control block instance *)
+	AxisKnife : MyGenericAxis; (* Knife generic-axis control block instance *)
+END_VAR
+(*-- MACHINE STATE --*)
+VAR
+	MachinePowered : BOOL := FALSE; (* TRUE when the machine is powered on *)
+	MachinePaused : BOOL := FALSE; (* TRUE during a feed-hold pause (start/stop) *)
+	HomingVel : REAL := 15.0; (* Velocity for controlled homing / return moves [deg/s] *)
+END_VAR
+(*-- BUTTONS --*)
+VAR
+	BtnPower : BOOL := FALSE; (* Power button / rotary switch (maintained) *)
+	BtnStart : BOOL := FALSE; (* Start button (start / pause / resume) *)
+	BtnStop : BOOL := FALSE; (* Stop / emergency button *)
+	BtnError : BOOL := FALSE; (* Error-reset button *)
+	ConfirmBtn : BOOL := FALSE; (* Product-confirm / cut-trigger button *)
+END_VAR
+(*-- EDGE DETECTION --*)
+VAR
+	PowerPrev : BOOL; (* Previous BtnPower state (for edge detection) *)
+	StopPrev : BOOL; (* Previous BtnStop state *)
+	ErrorPrev : BOOL; (* Previous BtnError state *)
+	StartPrev : BOOL; (* Previous BtnStart state *)
+	ProductPrev : BOOL; (* Previous ConfirmBtn state *)
+	PowerEdge : BOOL := FALSE; (* Rising edge of BtnPower -> power on *)
+	PowerFallEdge : BOOL := FALSE; (* Falling edge of BtnPower -> power off *)
+	StopEdge : BOOL := FALSE; (* Rising edge of BtnStop *)
+	StopFallEdge : BOOL := FALSE; (* Falling edge of BtnStop *)
+	ErrorEdge : BOOL := FALSE; (* Rising edge of BtnError -> reset *)
+	StartEdge : BOOL := FALSE; (* Rising edge of BtnStart *)
+	ProductEdge : BOOL := FALSE; (* Rising edge of ConfirmBtn -> product trigger *)
+	ProductPending : BOOL := FALSE; (* Latched product trigger waiting to be consumed *)
+END_VAR
+(*-- CONVEYOR INTERFACE --*)
+VAR
+	InitializeConveyor : BOOL; (* Request conveyor axis homing / init *)
+	ConveyorEnable : BOOL; (* Enable conveyor motion (run) *)
+	ConveyorStopReq : BOOL; (* Request the conveyor to decelerate to the cut position *)
+	ConveyorStopped : BOOL; (* TRUE when the conveyor is stopped under the blade *)
+	ConveyorReady : BOOL; (* TRUE when the conveyor is running at speed *)
+	CutDistance : REAL; (* Cut-distance setpoint (global, from HMI / exercise) *)
+END_VAR
+(*-- CONVEYOR VELOCITY --*)
+VAR
+	RequestedConveyorVel : REAL; (* Requested conveyor speed (from pot / knob / HMI) *)
+	ConveyorVelocity : REAL; (* Effective conveyor speed command (after limits) *)
+	KnobSensitivity : REAL := 50.0; (* Knob-to-speed sensitivity factor *)
+END_VAR
+(*-- KNIFE INTERFACE --*)
+VAR
+	InitializeKnife : BOOL; (* Request knife axis homing / init *)
+	KnifeEnable : BOOL; (* Enable knife motion (perform the cut) *)
+	KnifeDone : BOOL; (* TRUE when the knife cut cycle is finished *)
+	KnifeDistance : REAL := 10.0; (* Knife stroke distance setpoint *)
+	KnifeAcc : REAL := 500; (* Knife acceleration [deg/s^2] *)
+	KnifeDec : REAL := 500; (* Knife deceleration [deg/s^2] *)
+END_VAR
+(*-- KNIFE VELOCITY --*)
+VAR
+	RequestedKnifeVel : REAL; (* Requested knife speed (from pot / knob / HMI) *)
+	KnifeVelocity : REAL; (* Effective knife speed command (after limits) *)
+END_VAR
+(*-- LIMITS --*)
+VAR
+	MaxConveyorVel : REAL; (* Conveyor speed ceiling (knob1 / fixed in hardware) *)
+	MaxKnifeVel : REAL := 300.0; (* Maximum allowed knife speed *)
+END_VAR
+(*-- LEDS --*)
+VAR
+	LedProduct : BOOL := FALSE; (* PRODUCT LED (DI5/DO5): blinks while the cutter is busy *)
+	LedRun : BOOL := FALSE; (* RUN LED (DI3/DO3): blink = ready/init, solid = running *)
+	LedRunning : BOOL := FALSE; (* MOTION LED (DI4/DO4): solid red while the machine moves *)
+	LedError : BOOL := FALSE; (* ERROR LED (DI6/DO6): blinks on error / stopped *)
+END_VAR
+(*-- ERRORS --*)
+VAR
+	ConveyorError : BOOL := FALSE; (* Conveyor error flag *)
+	KnifeError : BOOL := FALSE; (* Knife error flag *)
+	MachineError : BOOL := FALSE; (* Machine error (trigger pressed during decel/accel) *)
+END_VAR
+(*-- REHOME --*)
+VAR
+	ForceRehome : BOOL := FALSE; (* Force both axes back to IDLE/home without removing power *)
+END_VAR
+(*-- ODOMETER --*)
+VAR
+	TotalDistanceCm : REAL := 0.0; (* Total conveyor distance travelled [cm] *)
+	TotalRevolutions : REAL := 0.0; (* Total conveyor pulley revolutions *)
+END_VAR
+(*-- HARDWARE / BASETTA --*)
+VAR
+	IsSimulated : BOOL := FALSE; (* TRUE when running in simulation (Industrial Physics) *)
+	SimOverride : BOOL := TRUE; (* Force simulation mode regardless of auto-detect *)
+	HW_P1_Raw : INT := 0; (* Raw pot P1 value 0..32767 (conveyor speed) *)
+	HW_P2_Raw : INT := 0; (* Raw pot P2 value 0..32767 (knife speed) *)
+	HW_7Seg : INT := 0; (* Value shown on the basetta 7-segment display *)
+	HW_DI1_Raw : BOOL := FALSE; (* Raw digital input DI1 (power) *)
+	HW_DI2_Raw : BOOL := FALSE; (* Raw digital input DI2 (stop / emergency) *)
+	HW_DI3_Raw : BOOL := FALSE; (* Raw digital input DI3 (start) *)
+	HW_DI5_Raw : BOOL := FALSE; (* Raw digital input DI5 (confirm / trigger) *)
+	HW_DI6_Raw : BOOL := FALSE; (* Raw digital input DI6 (error reset) *)
+END_VAR
+(*-- UTILITY --*)
+VAR
+	SystemOK : BOOL; (* TRUE when start preconditions are met (no errors, speeds set) *)
+	KnobVelActive : BOOL; (* TRUE when knob0 (requested conveyor speed) is active *)
+	KnobMaxActive : BOOL; (* TRUE when knob1 (max conveyor speed) is active *)
+	MaxConveyorLocked : BOOL; (* TRUE when MaxConveyorVel is frozen (after START) *)
+	VelProtectionMode : BOOL := TRUE; (* TRUE: silently clamp over-speed; FALSE: raise error *)
+	KnifeActualPosition : REAL := 0.0; (* Knife actual position feedback *)
+	KnifeActualVelocity : REAL := 0.0; (* Knife actual velocity feedback *)
+	ConveyorActualPosition : REAL := 0.0; (* Conveyor actual position feedback *)
+	ConveyorActualVelocity : REAL := 0.0; (* Conveyor actual velocity feedback *)
+	ConveyorAcc : REAL := 50.0; (* Conveyor acceleration [deg/s^2] *)
+	MaxConveyorCeiling : REAL := 573.24; (* Absolute conveyor speed ceiling (hard limit) *)
+	ConveyorDec : REAL := 30.0; (* Conveyor deceleration [deg/s^2] *)
+END_VAR
+(*-- HMI INPUTS (Industrial Physics / simulation only) --*)
+VAR
+	HMI_Power : BOOL := FALSE; (* HMI power command (OR-ed into BtnPower in SIM_INPUT) *)
+	HMI_Start : BOOL := FALSE; (* HMI start command *)
+	HMI_Stop : BOOL := FALSE; (* HMI stop command *)
+	HMI_Confirm : BOOL := FALSE; (* HMI product-confirm command *)
+	HMI_Error : BOOL := FALSE; (* HMI error-reset command *)
+	HMI_ReqConveyorVel : REAL := 0.0; (* HMI requested conveyor speed setpoint *)
+	HMI_MaxConveyorVel : REAL := 0.0; (* HMI max conveyor speed setpoint *)
+	HMI_ReqKnifeVel : REAL := 0.0; (* HMI requested knife speed setpoint *)
+END_VAR

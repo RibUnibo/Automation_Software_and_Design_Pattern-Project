@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="contentLEFT" height="850" width="150" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.Rectangle" id="sidebarBg" top="0" left="0" width="150" height="850" zIndex="0" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="sidebarAccent" top="0" left="146" width="4" height="850" zIndex="1" borderWidth="0px" backColor="rgba(255, 107, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="logoBg" top="10" left="10" width="130" height="50" zIndex="2" borderWidth="0px" backColor="rgba(255, 107, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="logoTxt" top="18" left="10" width="130" height="34" zIndex="3" text="B&amp;R" textAlign="center" fontName="Arial" fontSize="24px" bold="true" textColor="rgba(255,255,255,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="navSep" top="70" left="10" width="130" height="2" zIndex="4" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.NavigationButton" id="navIndPhys" top="82" left="8" width="134" height="56" zIndex="5" pageId="INDUSTRIAL_PHYSICS" text="INDUSTRIAL PHYSICS" fontName="Arial" fontSize="13px" bold="true" multiLine="true" wordWrap="true" textColor="rgba(228,234,242,1)" backColor="rgba(36,50,70,1)" checkedBackColor="rgba(255,107,0,1)" checkedTextColor="rgba(20,20,20,1)" />
+    <Widget xsi:type="widgets.brease.NavigationButton" id="navPhysSys" top="146" left="8" width="134" height="56" zIndex="6" pageId="PHYSIC_SYSTEM" text="PHYSIC SYSTEM" fontName="Arial" fontSize="13px" bold="true" multiLine="true" wordWrap="true" textColor="rgba(228,234,242,1)" backColor="rgba(36,50,70,1)" checkedBackColor="rgba(255,107,0,1)" checkedTextColor="rgba(20,20,20,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="navSep2" top="212" left="10" width="130" height="2" zIndex="7" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+  </Widgets>
+</Content>

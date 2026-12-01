@@ -1,0 +1,16 @@
+(*-- ANALOG FILTERING --*)
+VAR
+	YellowPrev : BOOL; (* Previous IP yellow-button state (edge for the power latch) *)
+	P1Filt : REAL := 0.0; (* Filtered pot P1 value (anti-jitter low-pass) *)
+	P2Filt : REAL := 0.0; (* Filtered pot P2 value (anti-jitter low-pass) *)
+	AnalogFilterK : REAL := 0.4; (* Low-pass filter coefficient 0..1 *)
+END_VAR
+(*-- KNOB / POT READINGS --*)
+VAR
+	KNOB_SIM_MAX : REAL; (* Simulator knob full-scale value [rad], set at runtime *)
+	RawKnob1 : REAL; (* Raw simulator knob 1 reading (max conveyor speed) *)
+	RawKnob2 : REAL; (* Raw simulator knob 2 reading (requested knife speed) *)
+	RawKnob0 : REAL; (* Raw simulator knob 0 reading (requested conveyor speed) *)
+	TempConveyorVel : REAL; (* Temporary conveyor speed before hysteresis (hardware mode) *)
+	TempKnifeVel : REAL; (* Temporary knife speed before hysteresis (hardware mode) *)
+END_VAR

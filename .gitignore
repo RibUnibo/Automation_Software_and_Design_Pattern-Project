@@ -1,0 +1,13 @@
+# B&R Automation Studio build output and local files
+Temp/
+Binaries/
+Diagnosis/
+*.isopen
+*.set
+LastUser.set
+*.lnk
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*
