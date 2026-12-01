@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EventBindingSet id="CONTENT_MAIN_PAGE_eventbinding" xmlns="http://www.br-automation.com/iat2014/eventbinding/v2" xmlns:types="http://www.br-automation.com/iat2015/widgetTypes/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Bindings>
+
+    <!-- ═══ POWER ═══ -->
+    <EventBinding id="CONTENT_MAIN_PAGE.btnPower.Click">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnPower" event="Click" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnPower">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="true" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+    <EventBinding id="CONTENT_MAIN_PAGE.btnPower.MouseUp">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnPower" event="MouseUp" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnPower">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="false" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+
+    <!-- ═══ START ═══ -->
+    <EventBinding id="CONTENT_MAIN_PAGE.btnStart.Click">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnStart" event="Click" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnStart">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="true" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+    <EventBinding id="CONTENT_MAIN_PAGE.btnStart.MouseUp">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnStart" event="MouseUp" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnStart">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="false" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+
+    <!-- ═══ STOP ═══ -->
+    <EventBinding id="CONTENT_MAIN_PAGE.btnStop.Click">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnStop" event="Click" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnStop">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="true" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+    <EventBinding id="CONTENT_MAIN_PAGE.btnStop.MouseUp">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnStop" event="MouseUp" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnStop">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="false" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+
+    <!-- ═══ CONFIRM ═══ -->
+    <EventBinding id="CONTENT_MAIN_PAGE.btnConfirm.Click">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnConfirm" event="Click" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:ConfirmBtn">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="true" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+    <EventBinding id="CONTENT_MAIN_PAGE.btnConfirm.MouseUp">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnConfirm" event="MouseUp" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:ConfirmBtn">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="false" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+
+    <!-- ═══ ERROR RESET ═══ -->
+    <EventBinding id="CONTENT_MAIN_PAGE.btnError.Click">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnError" event="Click" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnError">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="true" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+    <EventBinding id="CONTENT_MAIN_PAGE.btnError.MouseUp">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="btnError" event="MouseUp" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:BtnError">
+            <Method xsi:type="opcUa.NodeAction.SetValueBool" value="false" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+
+  </Bindings>
+</EventBindingSet>

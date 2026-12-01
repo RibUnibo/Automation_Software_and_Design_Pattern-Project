@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="CONTENT_MAIN_PAGE" height="850" width="1770" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.Rectangle" id="mainBg" top="0" left="0" width="1770" height="850" zIndex="0" borderWidth="0px" backColor="rgba(10, 14, 22, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="headerBg" top="0" left="0" width="1770" height="55" zIndex="1" borderWidth="0px" backColor="rgba(6, 9, 15, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="headerAccent" top="52" left="0" width="1770" height="3" zIndex="2" borderWidth="0px" backColor="rgba(255, 107, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="titleLabel" top="10" left="20" width="560" height="36" zIndex="3" text="CONVEYOR AND CUTTER — Control Panel" textAlign="left" fontSize="20px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblPwrTit" top="8" left="680" width="110" height="16" zIndex="4" text="POWERED" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indMachinePowered" top="26" left="680" width="110" height="24" zIndex="5" />
+    <Widget xsi:type="widgets.brease.Label" id="lblSysOKTit" top="8" left="810" width="110" height="16" zIndex="6" text="SYSTEM OK" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indSystemOK" top="26" left="810" width="110" height="24" zIndex="7" />
+    <Widget xsi:type="widgets.brease.Label" id="lblFsmTit" top="8" left="940" width="120" height="16" zIndex="8" text="FSM STATE" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numMainState" top="26" left="940" width="120" height="24" zIndex="9" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="ioPanelBg" top="65" left="5" width="368" height="330" zIndex="10" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="ioPanelHdr" top="65" left="5" width="368" height="38" zIndex="11" borderWidth="0px" backColor="rgba(24, 36, 56, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="ioAccent" top="65" left="5" width="368" height="3" zIndex="12" borderWidth="0px" backColor="rgba(50, 140, 220, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="ioTitle" top="75" left="18" width="250" height="22" zIndex="13" text="I/O STATUS" fontSize="13px" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="di3Bg" top="107" left="5" width="368" height="44" zIndex="14" borderWidth="0px" backColor="rgba(22, 32, 46, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI3" top="111" left="14" width="44" height="20" zIndex="15" text="DI3" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI3Desc" top="124" left="14" width="240" height="15" zIndex="16" text="Machine Start / Ready" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indDI3" top="114" left="314" width="54" height="26" zIndex="17" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="di4Bg" top="153" left="5" width="368" height="44" zIndex="18" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI4" top="157" left="14" width="44" height="20" zIndex="19" text="DI4" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI4Desc" top="170" left="14" width="240" height="15" zIndex="20" text="Machine Running" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indDI4" top="160" left="314" width="54" height="26" zIndex="21" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="di5Bg" top="199" left="5" width="368" height="44" zIndex="22" borderWidth="0px" backColor="rgba(22, 32, 46, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI5" top="203" left="14" width="44" height="20" zIndex="23" text="DI5" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI5Desc" top="216" left="14" width="240" height="15" zIndex="24" text="Trigger Input Photocell" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indDI5" top="206" left="314" width="54" height="26" zIndex="25" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="di6Bg" top="245" left="5" width="368" height="44" zIndex="26" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI6" top="249" left="14" width="44" height="20" zIndex="27" text="DI6" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblDI6Desc" top="262" left="14" width="240" height="15" zIndex="28" text="Error Reset" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indDI6" top="252" left="314" width="54" height="26" zIndex="29" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="errSep" top="293" left="5" width="368" height="2" zIndex="30" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvErr" top="300" left="14" width="240" height="20" zIndex="31" text="Conveyor Error:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvErr" top="300" left="314" width="54" height="20" zIndex="32" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeErr" top="325" left="14" width="240" height="20" zIndex="33" text="Knife Error:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeErr" top="325" left="314" width="54" height="20" zIndex="34" />
+    <Widget xsi:type="widgets.brease.Label" id="lblEmerg" top="350" left="14" width="240" height="20" zIndex="35" text="Emergency Active:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numEmerg" top="350" left="314" width="54" height="20" zIndex="36" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="ctrlPanelBg" top="403" left="5" width="368" height="437" zIndex="37" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="ctrlPanelHdr" top="403" left="5" width="368" height="38" zIndex="38" borderWidth="0px" backColor="rgba(24, 36, 56, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="ctrlAccent" top="403" left="5" width="368" height="3" zIndex="39" borderWidth="0px" backColor="rgba(255, 107, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="ctrlTitle" top="413" left="18" width="280" height="22" zIndex="40" text="MACHINE CONTROLS" fontSize="13px" />
+    <Widget xsi:type="widgets.brease.Button" id="btnPower" top="451" left="12" width="170" height="52" zIndex="41" text="POWER" />
+    <Widget xsi:type="widgets.brease.Button" id="btnStart" top="451" left="196" width="170" height="52" zIndex="42" text="START" />
+    <Widget xsi:type="widgets.brease.Button" id="btnStop" top="517" left="12" width="170" height="52" zIndex="43" text="STOP" />
+    <Widget xsi:type="widgets.brease.Button" id="btnConfirm" top="517" left="196" width="170" height="52" zIndex="44" text="CONFIRM" />
+    <Widget xsi:type="widgets.brease.Button" id="btnError" top="583" left="12" width="354" height="52" zIndex="45" text="ERROR RESET" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="statusSep" top="645" left="5" width="368" height="2" zIndex="46" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvStopped" top="652" left="14" width="220" height="20" zIndex="47" text="Conveyor Stopped:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indConvStopped" top="652" left="300" width="68" height="20" zIndex="48" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvReady" top="676" left="14" width="220" height="20" zIndex="49" text="Conveyor Ready:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indConvReady" top="676" left="300" width="68" height="20" zIndex="50" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeDone" top="700" left="14" width="220" height="20" zIndex="51" text="Knife Done:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indKnifeDone" top="700" left="300" width="68" height="20" zIndex="52" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeEn" top="724" left="14" width="220" height="20" zIndex="53" text="Knife Enable:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indKnifeEnable" top="724" left="300" width="68" height="20" zIndex="54" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvEn" top="748" left="14" width="220" height="20" zIndex="55" text="Conv. Enable:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indConvEnabled" top="748" left="300" width="68" height="20" zIndex="56" />
+    <Widget xsi:type="widgets.brease.Label" id="lblMaxLocked" top="772" left="14" width="220" height="20" zIndex="57" text="Max Locked:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indMaxLocked" top="772" left="300" width="68" height="20" zIndex="58" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvStopReq" top="796" left="14" width="220" height="20" zIndex="59" text="Stop Requested:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indConvStopReq" top="796" left="300" width="68" height="20" zIndex="60" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeEnabled" top="820" left="14" width="220" height="20" zIndex="61" text="Knife Enabled:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indKnifeEnabled2" top="820" left="300" width="68" height="20" zIndex="62" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convPanelBg" top="65" left="383" width="668" height="775" zIndex="63" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convPanelHdr" top="65" left="383" width="668" height="38" zIndex="64" borderWidth="0px" backColor="rgba(24, 36, 56, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convAccent" top="65" left="383" width="668" height="3" zIndex="65" borderWidth="0px" backColor="rgba(40, 180, 100, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="convTitle" top="75" left="398" width="450" height="22" zIndex="66" text="AXIS 1 — CONVEYOR" fontSize="14px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvGauge" top="112" left="398" width="240" height="16" zIndex="67" text="Actual Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.RadialGauge" id="gaugeConvVel" top="130" left="398" width="220" height="220" zIndex="68" maxValue="10" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvPosActT" top="115" left="635" width="200" height="16" zIndex="69" text="Actual Position  [mm]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvPosAct" top="138" left="635" width="200" height="48" zIndex="70" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvVelReqT" top="200" left="635" width="200" height="16" zIndex="71" text="Requested  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvVelReq" top="220" left="635" width="200" height="36" zIndex="72" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvVelMaxT" top="262" left="635" width="200" height="16" zIndex="73" text="Max Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvVelMax" top="282" left="635" width="200" height="36" zIndex="74" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convGaugeSep" top="358" left="387" width="660" height="2" zIndex="75" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvLinG" top="365" left="398" width="300" height="16" zIndex="76" text="Velocity bar" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.LinearGauge" id="gaugeConvBar" top="383" left="398" width="644" height="50" zIndex="77" maxValue="10" scaleArea1="2" scaleArea2="4" scaleArea3="6" scaleArea4="8" scaleArea5="10" backColor="rgba(255, 255, 255, 0)" backGroundGradient="" borderColor="rgba(0, 0, 0, 1)" borderWidth="2px" borderStyle="none" backColorScaleArea1="rgba(153, 200, 255, 1)" borderWidthArea1="0px" borderColorArea1="rgba(0, 0, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convValSep" top="444" left="387" width="660" height="2" zIndex="78" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvVelActT" top="450" left="398" width="300" height="16" zIndex="79" text="Actual Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvVelAct" top="468" left="398" width="300" height="48" zIndex="80" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convInpSep" top="528" left="387" width="660" height="2" zIndex="81" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblMaxConvSetT" top="535" left="400" width="300" height="16" zIndex="82" text="Set Max Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericInput" id="numMaxConvSet" top="560" left="400" width="360" height="44" zIndex="83" maxValue="200" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convStatSep" top="608" left="387" width="660" height="2" zIndex="84" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnobVelAct" top="616" left="398" width="290" height="20" zIndex="85" text="Knob Velocity Active:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indKnobVelAct" top="616" left="695" width="68" height="20" zIndex="86" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnobMaxAct" top="640" left="398" width="290" height="20" zIndex="87" text="Knob Max Active:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="indKnobMaxAct" top="640" left="695" width="68" height="20" zIndex="88" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvStopD" top="664" left="398" width="290" height="20" zIndex="89" text="Conveyor Stopped:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvStopped" top="664" left="695" width="68" height="20" zIndex="90" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvReadyD" top="688" left="398" width="290" height="20" zIndex="91" text="Conveyor Ready:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvReady" top="688" left="695" width="68" height="20" zIndex="92" />
+    <Widget xsi:type="widgets.brease.Label" id="lblStopReqD" top="712" left="398" width="290" height="20" zIndex="93" text="Stop Requested:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvStopReq" top="712" left="695" width="68" height="20" zIndex="94" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvEnD" top="736" left="398" width="290" height="20" zIndex="95" text="Conveyor Enable:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvEnabled2" top="736" left="695" width="68" height="20" zIndex="96" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifePanelBg" top="65" left="1061" width="704" height="775" zIndex="97" borderWidth="0px" backColor="rgba(18, 26, 38, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifePanelHdr" top="65" left="1061" width="704" height="38" zIndex="98" borderWidth="0px" backColor="rgba(24, 36, 56, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeAccent" top="65" left="1061" width="704" height="3" zIndex="99" borderWidth="0px" backColor="rgba(220, 70, 60, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="knifeTitle" top="75" left="1076" width="500" height="22" zIndex="100" text="AXIS 2 — KNIFE / CUTTER" fontSize="14px" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeGauge" top="112" left="1076" width="240" height="16" zIndex="101" text="Actual Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.RadialGauge" id="gaugeKnifeVel" top="130" left="1076" width="220" height="220" zIndex="102" maxValue="300" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifePosActT" top="115" left="1318" width="200" height="16" zIndex="103" text="Actual Position  [mm]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifePosAct" top="138" left="1318" width="200" height="48" zIndex="104" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeVelReqT" top="200" left="1318" width="200" height="16" zIndex="105" text="Requested  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeVelReq" top="220" left="1318" width="200" height="36" zIndex="106" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeVelMaxT" top="262" left="1318" width="200" height="16" zIndex="107" text="Max Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeVelMax" top="282" left="1318" width="200" height="36" zIndex="108" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeGaugeSep" top="358" left="1065" width="696" height="2" zIndex="109" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeLinG" top="365" left="1076" width="300" height="16" zIndex="110" text="Velocity bar" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.LinearGauge" id="gaugeKnifeBar" top="383" left="1076" width="680" height="50" zIndex="111" maxValue="300" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeValSep" top="444" left="1065" width="696" height="2" zIndex="112" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeVelActT" top="450" left="1076" width="300" height="16" zIndex="113" text="Actual Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeVelAct" top="468" left="1076" width="300" height="48" zIndex="114" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeInpSep" top="528" left="1065" width="696" height="2" zIndex="115" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblInpKnifeVelT" top="534" left="1076" width="300" height="16" zIndex="116" text="Set Target Velocity  [mm/s]" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericInput" id="numInpKnifeVel" top="554" left="1076" width="300" height="44" zIndex="117" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeStatSep" top="608" left="1065" width="696" height="2" zIndex="118" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeDoneD" top="616" left="1076" width="290" height="20" zIndex="119" text="Knife Done:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeDone" top="616" left="1380" width="68" height="20" zIndex="120" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeEnablKnife" top="640" left="1076" width="290" height="20" zIndex="121" text="Knife Enable:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeEnable" top="640" left="1380" width="68" height="20" zIndex="122" />
+    <Widget xsi:type="widgets.brease.Label" id="lblMaxLockedD" top="664" left="1076" width="290" height="20" zIndex="123" text="Max Conv. Locked:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numMaxLockedK" top="664" left="1380" width="68" height="20" zIndex="124" />
+    <Widget xsi:type="widgets.brease.Label" id="lblConvVelActK" top="688" left="1076" width="290" height="20" zIndex="125" text="Conv. Velocity Act.:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numConvVelActK" top="688" left="1380" width="68" height="20" zIndex="126" />
+    <Widget xsi:type="widgets.brease.Label" id="lblKnifeVelActK" top="712" left="1076" width="290" height="20" zIndex="127" text="Knife Velocity Act.:" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numKnifeVelActK" top="712" left="1380" width="68" height="20" zIndex="128" />
+  </Widgets>
+</Content>

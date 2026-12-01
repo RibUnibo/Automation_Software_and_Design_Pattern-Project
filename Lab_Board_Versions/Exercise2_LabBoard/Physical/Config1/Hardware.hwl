@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?AutomationStudio FileVersion="4.9"?>
+<BR.AS.HardwareTopology>
+  <TimeStamps>
+    <TimeStamp LogicalPath="Config1.Hardware.hw" LastWriteTime="06/04/2026 12:30:19" />
+  </TimeStamps>
+  <Modules>
+    <Module Name="X20CP1382" Type="X20CP1382" X="100" Y="100" />
+    <Module Name="X3" Type="X3" X="251" Y="103" />
+    <Module Name="X20TB1F2" Type="X20TB1F" X="251" Y="126" />
+    <Module Name="X2" Type="X2" X="238" Y="103" />
+    <Module Name="X20TB1F1" Type="X20TB1F" X="238" Y="126" />
+    <Module Name="X1" Type="X1" X="225" Y="103" />
+    <Module Name="X20TB1F" Type="X20TB1F" X="225" Y="126" />
+    <Module Name="4SIM.10-01" Type="4SIM.10-01" X="335" Y="100" />
+    <Module Name="80VD100PD.C022-01" Type="80VD100PD.C022-01" X="366" Y="244" />
+    <Module Name="8LVA13.R0030D000-0" Type="8LVA13.R0030D000-0" X="497" Y="395" />
+    <Module Name="8LVA13.R0030D000-0a" Type="8LVA13.R0030D000-0" X="222" Y="395" />
+  </Modules>
+  <Links>
+    <Link From="4SIM.10-01" To="X20CP1382" FromPort="PLK1" ToPort="IF3" IsRoutedByUser="False">
+      <Point X="389.2" Y="202" />
+      <Point X="389.2" Y="202" />
+      <Point X="389.2" Y="207" />
+      <Point X="389.2" Y="215" />
+      <Point X="153" Y="215" />
+      <Point X="153" Y="203" />
+      <Point X="153" Y="188" />
+      <Point X="153" Y="188" />
+    </Link>
+    <Link From="4SIM.10-01" To="80VD100PD.C022-01" FromPort="PLK2" ToPort="PLK1" IsRoutedByUser="False">
+      <Point X="401.2" Y="202" />
+      <Point X="401.2" Y="202" />
+      <Point X="401.2" Y="207" />
+      <Point X="401.2" Y="215" />
+      <Point X="435" Y="215" />
+      <Point X="435" Y="303" />
+      <Point X="424.399933" Y="303" />
+      <Point X="405.399933" Y="303" />
+      <Point X="405.399933" Y="318" />
+    </Link>
+    <Link From="80VD100PD.C022-01" To="8LVA13.R0030D000-0a" FromPort="MT1" ToPort="MT" IsRoutedByUser="False">
+      <Point X="385.399933" Y="368" />
+      <Point X="385.399933" Y="368" />
+      <Point X="366.399933" Y="368" />
+      <Point X="271.899933" Y="368" />
+      <Point X="271.899933" Y="394.1" />
+      <Point X="271.899933" Y="401.1" />
+      <Point X="271.899933" Y="401.1" />
+    </Link>
+    <Link From="80VD100PD.C022-01" To="8LVA13.R0030D000-0" FromPort="MT2" ToPort="MT" IsRoutedByUser="False">
+      <Point X="410.399933" Y="368" />
+      <Point X="410.399933" Y="368" />
+      <Point X="424.399933" Y="368" />
+      <Point X="546.899963" Y="368" />
+      <Point X="546.899963" Y="394.099976" />
+      <Point X="546.899963" Y="401.099976" />
+      <Point X="546.899963" Y="401.099976" />
+    </Link>
+  </Links>
+  <InfoElements />
+</BR.AS.HardwareTopology>

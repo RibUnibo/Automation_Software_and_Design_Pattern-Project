@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<OpcUaSource FileVersion="9" ArVersion="A4.83">
+  <Aliases>
+    <ACLAliases />
+    <EURangeViolationAliases />
+    <EURangesAliases />
+    <EngineeringUnitAliases />
+  </Aliases>
+  <DefaultView>
+    <Module Name="&lt;Default&gt;">
+      <GlobalVariables Name="Global Variables">
+        <Variable Name="BtnError" />
+        <Variable Name="BtnPower" />
+        <Variable Name="BtnStart" />
+        <Variable Name="BtnStop" />
+        <Variable Name="ConfirmBtn" />
+        <Variable Name="MachinePowered" />
+        <Variable Name="SystemOK" />
+        <Variable Name="ConveyorActualVelocity" />
+        <Variable Name="ConveyorActualPosition" />
+        <Variable Name="ConveyorReady" />
+        <Variable Name="ConveyorStopped" />
+        <Variable Name="KnifeActualPosition" />
+        <Variable Name="KnifeActualVelocity" />
+        <Variable Name="MaxConveyorVel" />
+        <Variable Name="RequestedConveyorVel" />
+        <Variable Name="RequestedKnifeVel" />
+        <Variable Name="MaxKnifeVel" />
+        <Variable Name="ConveyorEnable" />
+        <Variable Name="ConveyorError" />
+        <Variable Name="ConveyorStopReq" />
+        <Variable Name="ConveyorVelocity" />
+        <Variable Name="KnifeDone" />
+        <Variable Name="KnifeEnable" />
+        <Variable Name="KnifeError" />
+        <Variable Name="KnifeVelocity" />
+        <Variable Name="KnobMaxActive" />
+        <Variable Name="KnobVelActive" />
+        <Variable Name="LedError" />
+        <Variable Name="LedRun" />
+        <Variable Name="LedRunning" />
+        <Variable Name="MaxConveyorLocked" />
+      </GlobalVariables>
+      <Task Name="MAIN">
+        <Variable Name="State" />
+      </Task>
+    </Module>
+  </DefaultView>
+</OpcUaSource>

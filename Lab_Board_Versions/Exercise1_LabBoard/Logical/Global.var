@@ -1,0 +1,121 @@
+(*--AXIS--*)
+VAR
+	gAxis01 : ACP10AXIS_typ;
+	gAxis02 : ACP10AXIS_typ;
+	ConveyorAxis : MyGenericAxis;
+	AxisKnife : MyGenericAxis;
+END_VAR
+(*--MAIN VARIABLES--*)
+VAR
+	MachinePowered : BOOL := FALSE;
+	MachinePaused : BOOL := FALSE;
+	HomingVel : REAL := 15.0;
+END_VAR
+(*Buttons*)
+VAR
+	BtnPower : BOOL := FALSE;
+	BtnStart : BOOL := FALSE;
+	BtnStop : BOOL := FALSE;
+	BtnError : BOOL := FALSE;
+	ConfirmBtn : BOOL := FALSE;
+END_VAR
+(*Edge Detection*)
+VAR
+	PowerPrev : BOOL;
+	StopPrev : BOOL;
+	ErrorPrev : BOOL;
+	StartPrev : BOOL;
+	PowerEdge : BOOL := FALSE;
+	PowerFallEdge : BOOL := FALSE;
+	StopEdge : BOOL := FALSE;
+	StopFallEdge : BOOL := FALSE;
+	ErrorEdge : BOOL := FALSE;
+	ProductEdge : BOOL := FALSE;
+	ProductPrev : BOOL;
+	ProductPending : BOOL := FALSE;
+	StartEdge : BOOL := FALSE;
+END_VAR
+(*--CONVEYOR INTERFACE--*)
+VAR
+	InitializeConveyor : BOOL;
+	ConveyorEnable : BOOL;
+	ConveyorStopReq : BOOL;
+	CutDistance : REAL;
+	ConveyorStopped : BOOL;
+	ConveyorReady : BOOL;
+END_VAR
+(*--CONVEYOR VELOCITY--*)
+VAR
+	RequestedConveyorVel : REAL;
+	KnobSensitivity : REAL := 50.0;
+	ConveyorVelocity : REAL;
+END_VAR
+(*--KNIFE INTERFACE--*)
+VAR
+	InitializeKnife : BOOL;
+	KnifeEnable : BOOL;
+	KnifeDone : BOOL;
+	KnifeDistance : REAL := 10.0;
+	KnifeAcc : REAL := 500;
+	KnifeDec : REAL := 500;
+END_VAR
+(*--KNIFE VELOCITY--*)
+VAR
+	RequestedKnifeVel : REAL;
+	KnifeVelocity : REAL;
+END_VAR
+(*--LIMITS--*)
+VAR
+	MaxConveyorVel : REAL;
+	MaxKnifeVel : REAL := 300.0;
+END_VAR
+(*--LEDS--*)
+VAR
+	LedProduct : BOOL := FALSE;
+	LedRun : BOOL := FALSE;
+	LedRunning : BOOL := FALSE;
+	LedError : BOOL := FALSE;
+END_VAR
+(*--ERRORS RESET--*)
+VAR
+	ConveyorError : BOOL := FALSE;
+	KnifeError : BOOL := FALSE;
+	MachineError : BOOL := FALSE;
+END_VAR
+(*--REHOME--*)
+VAR
+	ForceRehome : BOOL := FALSE;
+END_VAR
+(*--ODOMETER--*)
+VAR
+	TotalDistanceCm : REAL := 0.0;
+	TotalRevolutions : REAL := 0.0;
+END_VAR
+(*--HW BASETTA--*)
+VAR
+	IsSimulated : BOOL := FALSE;
+	SimOverride : BOOL := TRUE;
+	HW_P1_Raw : INT := 0;
+	HW_P2_Raw : INT := 0;
+	HW_7Seg : INT := 0;
+	HW_DI1_Raw : BOOL := FALSE;
+	HW_DI2_Raw : BOOL := FALSE;
+	HW_DI3_Raw : BOOL := FALSE;
+	HW_DI5_Raw : BOOL := FALSE;
+	HW_DI6_Raw : BOOL := FALSE;
+END_VAR
+(*--UTILITY VARIABLE--*)
+VAR
+	SystemOK : BOOL;
+	KnobVelActive : BOOL;
+	KnobMaxActive : BOOL;
+	MaxConveyorLocked : BOOL;
+	VelProtectionMode : BOOL := TRUE;
+	KnifeActualPosition : REAL := 0.0;
+	KnifeActualVelocity : REAL := 0.0;
+	ConveyorActualPosition : REAL := 0.0;
+	ConveyorActualVelocity : REAL := 0.0;
+	ConveyorAcc : REAL := 50.0;
+	MaxConveyorCeiling : REAL := 573.24;
+	ConveyorDec : REAL := 30.0;
+END_VAR

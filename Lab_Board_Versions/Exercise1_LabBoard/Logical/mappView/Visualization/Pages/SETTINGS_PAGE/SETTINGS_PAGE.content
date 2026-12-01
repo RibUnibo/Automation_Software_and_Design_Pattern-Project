@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Content id="CONTENT_SETTINGS_PAGE" height="850" width="1770"
+  xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+
+    <!-- BACKGROUND -->
+    <Widget xsi:type="widgets.brease.Rectangle" id="settBg"       top="0"   left="0"    width="1770" height="850" zIndex="0"  borderWidth="0" backColor="rgba(10,14,22,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="settHeaderBg" top="0"   left="0"    width="1770" height="55"  zIndex="1"  borderWidth="0" backColor="rgba(6,9,15,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="settAccent"   top="0"   left="0"    width="1770" height="3"   zIndex="2"  borderWidth="0" backColor="rgba(255,107,0,1)" />
+    <Widget xsi:type="widgets.brease.Label"     id="settTitle"    top="10"  left="20"   width="700"  height="36"  zIndex="3"  text="SETTINGS — Axis Parameters" fontSize="20px" textAlign="left" />
+
+    <!-- CONVEYOR PANEL -->
+    <Widget xsi:type="widgets.brease.Rectangle" id="convSettBg"   top="65"  left="10"   width="860"  height="520" zIndex="4"  borderWidth="0" backColor="rgba(18,26,38,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convSettHdr"  top="65"  left="10"   width="860"  height="38"  zIndex="5"  borderWidth="0" backColor="rgba(24,36,56,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convSettAcc"  top="65"  left="10"   width="860"  height="3"   zIndex="6"  borderWidth="0" backColor="rgba(40,180,100,1)" />
+    <Widget xsi:type="widgets.brease.Label"     id="convSettTitle" top="75"  left="24"  width="600"  height="22"  zIndex="7"  text="CONVEYOR AXIS — Parameters" fontSize="14px" />
+
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_ConvVel"  top="122" left="24"  width="500"  height="18"  zIndex="8"  text="Requested Conveyor Velocity  [mm/s]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_ConvVel"  top="144" left="24"  width="260"  height="44"  zIndex="9"  value="0" minValue="0" maxValue="200" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_MaxConv"  top="206" left="24"  width="600"  height="18"  zIndex="10" text="Max Conveyor Velocity  [mm/s]  — set by hardware knob:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="numS_MaxConv"  top="228" left="24"  width="260"  height="44"  zIndex="11" value="0" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_ConvAcc"  top="290" left="24"  width="380"  height="18"  zIndex="12" text="Conveyor Acceleration  [mm/s²]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_ConvAcc"  top="312" left="24"  width="260"  height="44"  zIndex="13" value="50"  minValue="1" maxValue="500" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_ConvDec"  top="290" left="440" width="380"  height="18"  zIndex="14" text="Conveyor Deceleration  [mm/s²]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_ConvDec"  top="312" left="440" width="260"  height="44"  zIndex="15" value="30"  minValue="1" maxValue="500" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_CutDist"  top="374" left="24"  width="500"  height="18"  zIndex="16" text="Cut Distance — additive move  [mm]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_CutDist"  top="396" left="24"  width="260"  height="44"  zIndex="17" value="0"   minValue="0" maxValue="1000" />
+
+    <!-- KNIFE PANEL -->
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeSettBg"   top="65"  left="886"  width="876"  height="520" zIndex="18" borderWidth="0" backColor="rgba(18,26,38,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeSettHdr"  top="65"  left="886"  width="876"  height="38"  zIndex="19" borderWidth="0" backColor="rgba(24,36,56,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="knifeSettAcc"  top="65"  left="886"  width="876"  height="3"   zIndex="20" borderWidth="0" backColor="rgba(220,70,60,1)" />
+    <Widget xsi:type="widgets.brease.Label"     id="knifeSettTitle" top="75"  left="900"  width="600"  height="22"  zIndex="21" text="KNIFE AXIS — Parameters" fontSize="14px" />
+
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_KnifeVel"  top="122" left="900"  width="500"  height="18"  zIndex="22" text="Requested Knife Velocity  [mm/s]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_KnifeVel"  top="144" left="900"  width="260"  height="44"  zIndex="23" value="0"   minValue="0" maxValue="300" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_MaxKnife"  top="206" left="900"  width="500"  height="18"  zIndex="24" text="Max Knife Velocity  [mm/s]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_MaxKnife"  top="228" left="900"  width="260"  height="44"  zIndex="25" value="300" minValue="1" maxValue="500" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_KnifeAcc"  top="290" left="900"  width="380"  height="18"  zIndex="26" text="Knife Acceleration  [mm/s²]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_KnifeAcc"  top="312" left="900"  width="260"  height="44"  zIndex="27" value="500" minValue="1" maxValue="2000" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_KnifeDec"  top="290" left="1320" width="380"  height="18"  zIndex="28" text="Knife Deceleration  [mm/s²]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_KnifeDec"  top="312" left="1320" width="260"  height="44"  zIndex="29" value="500" minValue="1" maxValue="2000" />
+    <Widget xsi:type="widgets.brease.Label"     id="lblS_KnifeDist"  top="374" left="900"  width="500"  height="18"  zIndex="30" text="Knife Stroke Distance  [mm]:" fontSize="12px" />
+    <Widget xsi:type="widgets.brease.NumericInput"  id="numS_KnifeDist"  top="396" left="900"  width="260"  height="44"  zIndex="31" value="0"   minValue="0" maxValue="500" />
+
+    <!-- INFO PANEL -->
+    <Widget xsi:type="widgets.brease.Rectangle" id="infoBg"      top="600" left="10"   width="1752" height="238" zIndex="32" borderWidth="0" backColor="rgba(18,26,38,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="infoHdr"     top="600" left="10"   width="1752" height="38"  zIndex="33" borderWidth="0" backColor="rgba(24,36,56,1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="infoAcc"     top="600" left="10"   width="1752" height="3"   zIndex="34" borderWidth="0" backColor="rgba(255,200,0,1)" />
+    <Widget xsi:type="widgets.brease.Label"     id="infoTitle"   top="610" left="24"   width="800"  height="22"  zIndex="35" text="SIMULATION INTERFACE INFO" fontSize="13px" />
+    <Widget xsi:type="widgets.brease.Label"     id="simInfo1"    top="648" left="24"   width="1720" height="18"  zIndex="36" text="Knob P1: ConveyorVelocity — active when KnobVelActive = TRUE" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.Label"     id="simInfo2"    top="670" left="24"   width="1720" height="18"  zIndex="37" text="Knob P2: MaxConveyorVel — active ONLY in CHECK_SYSTEM, locks when START pressed" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.Label"     id="simInfo3"    top="692" left="24"   width="1720" height="18"  zIndex="38" text="Knob P3: KnifeVelocity — active ONLY in CHECK_SYSTEM, locks when START pressed" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.Label"     id="simInfo4"    top="714" left="24"   width="1720" height="18"  zIndex="39" text="DI3 = BtnStart     DI4 = BtnStop     DI5 = ConfirmBtn (product trigger)     DI6 = BtnError (error reset)" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.Label"     id="simInfo5"    top="736" left="24"   width="1720" height="18"  zIndex="40" text="KnobSensitivity = 50.0     MaxConveyorCeiling = 200.0 mm/s     MaxKnifeVel = 300.0 mm/s" fontSize="11px" />
+    <Widget xsi:type="widgets.brease.Label"     id="simInfo6"    top="758" left="24"   width="1720" height="18"  zIndex="41" text="MACHINE STATES:  0=WAIT_START  1=CHECK_SYSTEM  2=INIT  3=WAIT_PRODUCT  4=CONVEYOR_STOPPING  5=CUTTING  6=RESUME  7=STOPPED" fontSize="11px" />
+
+  </Widgets>
+</Content>

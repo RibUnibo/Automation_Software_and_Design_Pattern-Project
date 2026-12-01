@@ -69,10 +69,21 @@ Both exercises run on a B&R **X20CP1382** PLC with two **ACOPOS** drives, either
 │   │   └── gConveyorobj/, gKnifeobj/  # ACP10 axis objects
 │   └── Physical/Config1/X20CP1382/Motion/   # mapp Motion axis configuration
 │
+├── Lab_Board_Versions/             # Complete AS projects run on the physical lab setup
+│   ├── Exercise1_LabBoard/         # EX1.apj + Logical + Physical (hardware configuration)
+│   └── Exercise2_LabBoard/         # Exercise2_V1.apj + Logical + Physical
+│
 └── docs/
     ├── Presentation.pdf            # Project presentation (state diagrams, design choices)
     └── images/
 ```
+
+| Folder | What it is | When to use it |
+|---|---|---|
+| `Exercise1_Positioning/`, `Exercise2_Electronic_Cam/` | **Delivered version**: final code with cleaned-up English comments | Reading and reviewing the code |
+| [`Lab_Board_Versions/`](Lab_Board_Versions/) | **Complete projects** (`.apj` + hardware configuration) that ran on the real X20 PLC and drives; same logic, few small differences | Opening a ready-made project in Automation Studio |
+
+The differences between the two versions are listed in [`Lab_Board_Versions/README.md`](Lab_Board_Versions/README.md#differences-from-the-delivered-version).
 
 Each program folder follows the standard Automation Studio layout:
 
@@ -103,7 +114,18 @@ Each program folder follows the standard Automation Studio layout:
 
 ## How to use the code
 
-The folders contain the **source code of the two Automation Studio projects** (the `Logical` view, plus the motion configuration for Exercise 2). The project file (`.apj`), the hardware tree of Exercise 1 and the Industrial Physics communication package are not included, so the code is imported into an Automation Studio project instead of being opened directly.
+There are two ways to get a running project:
+
+| | Option A – open a lab-board project | Option B – import the delivered code |
+|---|---|---|
+| Start from | `Lab_Board_Versions/ExerciseN_LabBoard/*.apj` | `ExerciseN_.../Logical` |
+| Hardware configuration | Included (`Physical/`) | To be created |
+| Code | Lab-board version | Delivered version |
+| Still needed | B&R libraries + Industrial Physics ComTCP package (see [`Lab_Board_Versions/README.md`](Lab_Board_Versions/README.md#how-to-open-them)) | Everything in the steps below |
+
+The B&R system libraries and the Industrial Physics communication package (`ComTCP`) are not part of this repository: the first are proprietary B&R binaries, the second was provided by the course.
+
+**Option B – import the delivered code into a new project:**
 
 ```mermaid
 flowchart TD

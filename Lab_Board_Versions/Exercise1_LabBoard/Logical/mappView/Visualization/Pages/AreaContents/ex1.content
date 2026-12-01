@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="contentLEFT" height="850" width="150" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.Rectangle" id="sidebarBg" top="0" left="0" width="150" height="850" zIndex="0" borderWidth="0px" backColor="rgba(128, 128, 128, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="sidebarAccent" top="0" left="146" width="4" height="850" zIndex="1" borderWidth="0px" backColor="rgba(30, 42, 60, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="logoBg" top="10" left="10" width="130" height="50" zIndex="2" borderWidth="0px" backColor="rgba(255, 107, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="logoTxt" top="18" left="10" width="130" height="34" zIndex="3" text="B&amp;R" textAlign="center" fontSize="24px" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="navSep" top="70" left="10" width="130" height="2" zIndex="4" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.NavigationButton" id="navMain" top="82" left="8" width="134" height="44" zIndex="5" pageId="MAIN_PAGE" text="MAIN PAGE" />
+    <Widget xsi:type="widgets.brease.NavigationButton" id="navSettings" top="136" left="8" width="134" height="44" zIndex="6" pageId="SETTINGS_PAGE" text="SETTINGS" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="navSep2" top="192" left="10" width="130" height="2" zIndex="7" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+  </Widgets>
+</Content>

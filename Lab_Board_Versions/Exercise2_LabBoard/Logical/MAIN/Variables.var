@@ -1,0 +1,5 @@
+VAR
+	State : State_type := SYS_WAIT_START;
+	BlinkEnable : BOOL;
+	count : INT := 0;
+END_VAR

@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BindingsSet id="CONTENT_MAIN_PAGE_binding" xmlns="http://www.br-automation.com/iat2015/binding/engineering/v2" xmlns:bt="http://www.br-automation.com/iat2015/bindingListTypes/engineering/v2" xmlns:be="http://www.br-automation.com/iat2015/bindingListEmbedded/engineering/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Bindings>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorActualVelocity" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvVelAct" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorActualPosition" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvPosAct" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:RequestedConveyorVel" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvVelReq" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:MaxConveyorVel" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvVelMax" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeActualVelocity" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numKnifeVelAct" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeActualPosition" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numKnifePosAct" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:RequestedKnifeVel" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numKnifeVelReq" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:MaxKnifeVel" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numKnifeVelMax" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorActualVelocity" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="gaugeConvVel" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeActualVelocity" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="gaugeKnifeVel" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:SystemOK" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indSystemOK" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:MachinePowered" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indMachinePowered" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:LedRunning" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indDI4" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:LedRun" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indDI3" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::MAIN:State" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numMainState" attribute="node" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:LedError" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indDI6" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorError" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvErr" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeError" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numKnifeErr" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:EmergencyActive" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numEmerg" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorStopped" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indConvStopped" attribute="value" />
+</Binding>
+<Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorReady" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indConvReady" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeDone" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indKnifeDone" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeEnable" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indKnifeEnable" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorEnable" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indConvEnabled" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:MaxConveyorLocked" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indMaxLocked" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorStopReq" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indConvStopReq" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnifeEnable" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indKnifeEnabled2" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorActualVelocity" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="gaugeConvBar" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:MaxConveyorVel" attribute="node" />
+			<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numMaxConvSet" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnobVelActive" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indKnobVelAct" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:KnobMaxActive" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="indKnobMaxAct" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorStopped" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvStopped" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorReady" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvReady" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorStopReq" attribute="node" />
+<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvStopReq" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::AsGlobalPV:ConveyorEnable" attribute="node" />
+			<Target xsi:type="brease" contentRefId="CONTENT_MAIN_PAGE" widgetRefId="numConvEnabled2" attribute="value" />
+</Binding>
+</Bindings>
+</BindingsSet>

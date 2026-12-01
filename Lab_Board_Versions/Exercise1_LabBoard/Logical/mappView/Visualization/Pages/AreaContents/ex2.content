@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="contentTOP" height="100" width="1920" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.Rectangle" id="topBarBg" top="0" left="0" width="1920" zIndex="0" borderWidth="0px" backColor="rgba(255, 128, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="topAccent" top="97" left="0" width="1920" height="3" zIndex="1" borderWidth="0px" backColor="rgba(192, 64, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="logoBgTop" top="10" left="10" width="80" height="80" zIndex="2" borderStyle="double" borderWidth="2px" backColor="rgba(255, 107, 0, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="logoTxtTop" top="22" left="10" height="56" zIndex="3" text="B&amp;R" textAlign="center" fontSize="30px" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="titleSep" top="16" left="200" width="3" height="65" zIndex="4" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="topTitle" top="20" left="220" width="460" height="36" zIndex="5" text="EX1 — Conveyor and Cutter Control System" textColor="rgba(0, 0, 0, 1)" textAlign="left" fontName="Times New Roman" fontSize="37px" bold="true" italic="false" style="Title1" />
+    <Widget xsi:type="widgets.brease.Label" id="topSubtitle" top="55" left="223" width="700" height="22" zIndex="6" text="Automation Software and Design Patterns M  —  Prof. G. Palli, UniBO" textColor="rgba(0, 0, 0, 1)" textAlign="left" fontSize="15px" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="statusDiv" top="15" left="860" width="3" height="65" zIndex="7" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblPwr" top="18" left="880" width="110" height="16" zIndex="8" text="POWERED" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topIndPowered" top="40" left="880" width="90" height="26" zIndex="9" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblSys" top="18" left="1010" width="110" height="16" zIndex="10" text="SYSTEM OK" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topIndSysOK" top="40" left="1000" width="99" height="26" zIndex="11" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblDI3" top="18" left="1140" height="16" zIndex="12" text="DI3" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topIndDI3" top="36" left="1140" width="80" height="26" zIndex="13" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblDI4" top="18" left="1240" height="16" zIndex="14" text="DI4" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topIndDI4" top="36" left="1240" width="80" height="26" zIndex="15" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblDI5" top="18" left="1340" height="16" zIndex="16" text="DI5" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topIndDI5" top="36" left="1340" width="80" height="26" zIndex="17" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblDI6" top="18" left="1440" height="16" zIndex="18" text="DI6" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topIndDI6" top="36" left="1440" width="80" height="26" zIndex="19" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="convDiv" top="15" left="1540" width="3" height="65" zIndex="20" borderWidth="0px" backColor="rgba(40, 55, 70, 1)" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblState" top="18" left="1558" width="130" height="16" zIndex="21" text="FSM STATE" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topNumState" top="36" left="1558" width="130" height="26" zIndex="22" />
+    <Widget xsi:type="widgets.brease.Label" id="topLblConvV" top="18" left="1708" width="130" height="16" zIndex="23" text="CONV VEL mm/s" textAlign="center" fontSize="10px" />
+    <Widget xsi:type="widgets.brease.NumericOutput" id="topConvVelVal" top="36" left="1708" width="130" height="26" zIndex="24" />
+    <Widget xsi:type="widgets.brease.Rectangle" id="timeDiv" top="80" left="200" width="1700" height="2" zIndex="25" borderWidth="0px" backColor="rgba(20, 30, 44, 1)" />
+    <Widget xsi:type="widgets.brease.Image" id="Image1" top="10" left="100" width="80" height="80" zIndex="26" image="Media/unnamed.jpg" />
+  </Widgets>
+</Content>

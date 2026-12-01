@@ -1,0 +1,75 @@
+(*BUTTONS*)
+VAR
+	BTN_STOP_MACHINE : BOOL;
+	BTN_RESET : BOOL;
+	BTN_START : BOOL;
+	BTN_INIT : BOOL := FALSE; (*BUTTON FOR POWERING THE MACHINE*)
+	BTN_TRIGGER : BOOL;
+	BTN_PAUSE : BOOL;
+END_VAR
+(*LEDS*)
+VAR
+	LedTrigger : BOOL;
+	LedErrorGlobal : BOOL;
+	LedStop : BOOL;
+	LedStart : BOOL;
+END_VAR
+(*EXTERNAL PARAMETERS*)
+VAR
+	CHANGE_VELOCITY_RATIO : INT;
+	RATIO_NUMERATOR : REAL := 50;
+	CONVEYOR_VELOCITY : REAL := 50;
+END_VAR
+(*TEMP VARIABLES*)
+VAR
+	OLD_VELOCITY : REAL;
+	OLD_POSITION : REAL;
+END_VAR
+(*CONVEYOR AXIS*)
+VAR
+	gConveyor : ACP10AXIS_typ;
+	ConveyorParameters : MpAxisBasicParType;
+	MpAxisBasic_Conveyor : MpAxisBasic;
+END_VAR
+(*KNIFE AXIS*)
+VAR
+	gKnife : ACP10AXIS_typ;
+	MpAxisBasic_Knife : MpAxisBasic;
+	KnifeParameters : MpAxisBasicParType;
+END_VAR
+(*COUPLING*)
+VAR
+	CouplingParameters : MpAxisCouplingParType;
+	MpAxisCoupling_Knife : MpAxisCoupling;
+END_VAR
+(*COMMANDS*)
+VAR
+	CONVEYOR_ON : BOOL := FALSE;
+	CHANGE_VELOCITY : BOOL := FALSE;
+	CHANGE_POSITION : BOOL := TRUE;
+	ALLOW_CUTTING : BOOL := FALSE;
+	CAM_IN : BOOL := FALSE;
+	SHUTDOWN_CONVEYOR : BOOL := FALSE;
+	SHUTDOWN_KNIFE : BOOL := FALSE;
+	COUPLING : BOOL := FALSE;
+	CONVEYOR_POWER : BOOL := FALSE;
+	ERROR_VELOCITY : BOOL := FALSE;
+	ALLOW_RECOVERY : BOOL := FALSE;
+	STOP : BOOL := FALSE;
+	KNIFE_POWER : BOOL := FALSE;
+	Led_Velocity_Conv_Mode : BOOL;
+	Led_Ratio_Denominator_Mode : BOOL;
+	Led_Ratio_Numerator_Mode : BOOL;
+	Display : INT;
+	Set_Value : BOOL;
+	Recovery_Knife_Axis_Completed : BOOL := FALSE;
+	Recovery_Conveyor_Axis_Completed : BOOL := FALSE;
+	STOPPED : BOOL;
+	STOP_REQ : BOOL; (*TO STOP WHEN CUTTING*)
+	RESTORE_PAUSE : BOOL;
+	KNOB_MAX_VALUE : REAL;
+	SIMULATION : BOOL := TRUE;
+	STATUS_Conveyor_AtHome : BOOL := FALSE;
+	STATUS_Knife_AtHome : BOOL := FALSE;
+	CMD_ReturnToHome : BOOL := FALSE;
+END_VAR

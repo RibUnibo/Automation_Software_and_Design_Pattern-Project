@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<vdef:Visualization id="vis_0" autoUpdate="true" xmlns:vdef="http://www.br-automation.com/iat2015/visualizationDefinition/v2">
+  <StartPage pageRefId="MAIN_PAGE" />
+  <Pages>
+    <Page refId="MAIN_PAGE" />
+    <Page refId="SETTINGS_PAGE" />
+  </Pages>
+  <Navigations />
+  <BindingsSets>
+    <BindingsSet refId="CONTENT_MAIN_PAGE_binding" />
+  </BindingsSets>
+  <EventBindingsSets>
+    <EventBindingsSet refId="CONTENT_MAIN_PAGE_eventbinding" />
+  </EventBindingsSets>
+  <Dialogs />
+  <Contents>
+    <Content refId="contentLEFT" />
+    <Content refId="contentTOP" />
+    <Content refId="CONTENT_MAIN_PAGE" />
+    <Content refId="CONTENT_SETTINGS_PAGE" />
+  </Contents>
+  <SnippetsSets />
+  <VariablesSets />
+  <ExpressionsSets />
+  <StartTheme themeRefId="BuRThemeFlat1" />
+  <Themes>
+    <Theme refId="BuRThemeFlat1" />
+  </Themes>
+  <Configurations>
+    <Configuration key="activityCount" value="false" />
+    <Gestures>
+      <!--<SystemGesture1 touchPoints="2" />
+		  <SystemGesture2 touchPoints="2" />
+		  <SystemGesture3 touchPoints="2" />-->
+    </Gestures>
+    <VirtualKeyboards>
+      <!--<InputProcessing onKeyDown="true" />-->
+    </VirtualKeyboards>
+  </Configurations>
+</vdef:Visualization>

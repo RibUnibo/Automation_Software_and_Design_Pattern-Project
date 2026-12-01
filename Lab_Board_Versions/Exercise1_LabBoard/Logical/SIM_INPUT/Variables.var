@@ -1,0 +1,12 @@
+VAR
+	YellowPrev : BOOL; (* fronte pulsante giallo IP per latch power *)
+	P1Filt : REAL := 0.0; (* pot P1 filtrato (anti-jitter) *)
+	P2Filt : REAL := 0.0; (* pot P2 filtrato (anti-jitter) *)
+	AnalogFilterK : REAL := 0.4; (* coeff. filtro passa-basso 0..1 *)
+	KNOB_SIM_MAX : REAL;
+	RawKnob1 : REAL;
+	RawKnob2 : REAL;
+	RawKnob0 : REAL;
+	TempConveyorVel : REAL;
+	TempKnifeVel : REAL;
+END_VAR

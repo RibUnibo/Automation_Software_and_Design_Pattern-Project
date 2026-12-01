@@ -1,0 +1,33 @@
+VAR
+	State : CONVEYOR_STATE := CV_IDLE;
+	MotionCommand : MotionCmd := CMD_STOP;
+END_VAR
+(*COMMAND*)
+VAR
+	AxisEnable : BOOL;
+END_VAR
+(*VELOCITY*)
+VAR
+	TargetPosition : REAL;
+	TargetVelocity : REAL;
+	DecelInitVel : REAL;
+	CutTargetPosDeg : REAL;
+	DecelSafetyFactor : REAL := 1.2;
+	PausePrevState : CONVEYOR_STATE := CV_RUNNING;
+	EmergencyDec : REAL := 40000.0;
+	ConveyorDecEff : REAL;
+	ConveyorHomePos : REAL := 0.0;
+END_VAR
+(*FOR POSITION CALCULATION*)
+VAR
+	CutDistanceM : REAL := 8;
+	TargetPosDeg : REAL;
+	PauseStopDistanceM : REAL := 1.0;
+	PauseStopPosDeg : REAL;
+	PulleyDiameter : REAL := 20;
+	GearRatio : REAL := 1.0;
+	DeltaPosM : REAL := 0.0;
+	TotalDistanceM : REAL := 0.0;
+	PrevPosM : REAL := 0.0;
+	DecRemainingDeg : REAL := 0.0;
+END_VAR

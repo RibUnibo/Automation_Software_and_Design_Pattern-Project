@@ -1,0 +1,6 @@
+VAR
+	Mode : Mode_type;
+	Set_value_previous : BOOL;
+	Conveyor_velocity_local : REAL;
+	RawKnob : REAL;
+END_VAR

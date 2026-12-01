@@ -1,0 +1,23 @@
+VAR
+	State : KNIFE_STATE := KN_IDLE;
+	KnifePrevState : KNIFE_STATE := KN_FWD;
+END_VAR
+(*COMMAND*)
+VAR
+	AxisEnable : BOOL;
+	AxisCmd : MotionCmd := CMD_STOP;
+END_VAR
+(*VELOCITY*)
+VAR
+	TargetVelocity : REAL;
+END_VAR
+(*VELOCITY VARIABLE*)
+VAR
+	KnifeDistanceM : REAL := 10;
+	KnifePosDeg : REAL;
+	PulleyDiameterKnife : REAL := 20;
+	GearRatioKnife : REAL := 1.0;
+	TargetPosi : REAL;
+	EmergencyDec : REAL := 40000.0;
+	KnifeDecEff : REAL;
+END_VAR

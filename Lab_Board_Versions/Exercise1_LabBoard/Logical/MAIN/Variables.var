@@ -1,0 +1,13 @@
+VAR
+	State : MACHINE_STATE := WAIT_START;
+	BlinkSys : BlinkSystem;
+END_VAR
+(*--AUTO INIT--*)
+VAR
+	AutoInitCount : INT := 0;
+	RetainVelocityOnReset : BOOL := FALSE;
+END_VAR
+(*--PAUSA DEFERITA (BtnStart durante il taglio)--*)
+VAR
+	StartPausePending : BOOL := FALSE;
+END_VAR
