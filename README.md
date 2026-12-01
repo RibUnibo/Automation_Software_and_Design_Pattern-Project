@@ -24,7 +24,8 @@ Both exercises run on a B&R **X20CP1382** PLC with two **ACOPOS** drives, either
 </tr>
 </table>
 
-> Course project for *Automation Software and Design Patterns M*, University of Bologna, by Group 1‑A.
+> Course project for *Automation Software and Design Patterns M*, University of Bologna.
+> Group 1‑A: **Matteo Ribichini**, **Simone Mancine**, **Stefan Mandaru**.
 
 ---
 
@@ -421,4 +422,5 @@ Speed changes on the knob go through `CONV_UPDATE_VELOCITY` (`.Update` → `.Upd
 
 ---
 
-**Authors:** Group 1‑A – Matteo Ribichini and team · Course: *Automation Software and Design Patterns M*, University of Bologna
+**Authors (Group 1‑A):** Matteo Ribichini · Simone Mancine · Stefan Mandaru  
+**Course:** *Automation Software and Design Patterns M*, University of Bologna
